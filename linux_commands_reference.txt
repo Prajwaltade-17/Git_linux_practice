@@ -1,0 +1,119 @@
+================================================================================
+                     LINUX ESSENTIAL COMMANDS CHEATSHEET
+================================================================================
+
+--------------------------------------------------------------------------------
+1. FILE SYSTEM & NAVIGATION
+--------------------------------------------------------------------------------
+pwd                                  # Show current working directory
+cd /path/to/dir                      # Change directory
+cd ..                                # Move up one directory level
+ls -la                               # List all files (including hidden) with permissions
+mkdir -p /dbda/test                  # Create directory (and parent dirs if missing)
+rmdir dirname                        # Remove empty directory
+rm file.txt                          # Remove a file
+rm -rf dirname                       # Force remove directory and its contents (be careful!)
+cp file.txt /tmp/                    # Copy file to directory
+cp -r /src /dest                     # Copy directory recursively
+mv old_name.txt new_name.txt         # Move or rename file/directory
+touch file.txt                       # Create empty file or update timestamp
+file filename                        # Determine file type
+
+--------------------------------------------------------------------------------
+2. FILE VIEWING & SEARCHING
+--------------------------------------------------------------------------------
+cat file.txt                         # Display entire file contents
+head -n 10 file.txt                  # Show first 10 lines of file
+tail -n 10 file.txt                  # Show last 10 lines of file
+tail -f /var/log/syslog              # Follow log updates in real-time
+grep "pattern" file.txt              # Search for text pattern in file
+grep -rn "ERROR" /var/log/           # Search pattern recursively with line numbers
+find . -name "*.sh"                  # Find files by pattern in current dir
+find /path -type f -name "filename"  # Find specific file by type
+locate filename                      # Quickly find file using database index
+sort file.txt                        # Sort lines alphabetically
+sort -u file.txt                     # Sort lines and remove duplicates
+diff file1.txt file2.txt             # Compare two files line-by-line
+
+--------------------------------------------------------------------------------
+3. PERMISSIONS & ACCESS CONTROL LISTS (ACL)
+--------------------------------------------------------------------------------
+chmod 755 script.sh                  # Change permissions (rwxr-xr-x)
+chmod +x script.sh                   # Make file executable
+chown user:group file.txt            # Change owner and group of file
+chgrp groupname file.txt             # Change group owner of file
+getfacl file.txt                     # View current ACL permissions on file
+setfacl -m u:larry:rwx file.txt      # Grant specific user rwx access via ACL
+setfacl -m g:stooges:rw file.txt     # Grant specific group rw access via ACL
+setfacl -m u:moe:--- file.txt        # Deny all access to a specific user via ACL
+setfacl -x u:moe file.txt            # Remove ACL entry for user
+
+--------------------------------------------------------------------------------
+4. USER & GROUP MANAGEMENT
+--------------------------------------------------------------------------------
+whoami                               # Print current logged-in username
+who                                  # Show logged-in users on system
+id username                          # Display user UID, GID, and group memberships
+sudo useradd -m -G stooges larry     # Create user with home directory and secondary group
+sudo groupadd stooges                # Create a new group
+sudo usermod -aG stooges moe         # Add user to a secondary group
+getent passwd username               # Verify user details from passwd database
+getent group groupname               # Verify group details and member list
+
+--------------------------------------------------------------------------------
+5. PROCESSES & SYSTEM MONITORING
+--------------------------------------------------------------------------------
+ps aux                               # List all running processes
+ps -ef | grep process_name           # Search for running process
+kill 1234                            # Send SIGTERM to process ID 1234
+kill -9 1234                         # Force kill process ID 1234
+top                                  # Real-time interactive process viewer
+
+--------------------------------------------------------------------------------
+6. ARCHIVING & COMPRESSION
+--------------------------------------------------------------------------------
+tar -cvf archive.tar /path/to/dir    # Create uncompressed tar archive
+tar -xvf archive.tar                 # Extract tar archive
+tar -czvf archive.tar.gz /dir        # Create gzipped tar archive (.tar.gz)
+tar -xzvf archive.tar.gz             # Extract gzipped tar archive (.tar.gz)
+gzip file.txt                        # Compress file to file.txt.gz
+gunzip file.txt.gz                   # Decompress .gz file
+zip -r archive.zip /path/to/dir      # Create zip archive recursively
+unzip archive.zip                    # Extract zip archive
+
+--------------------------------------------------------------------------------
+7. LINKS (HARD & SOFT)
+--------------------------------------------------------------------------------
+ln target.txt hardlink.txt           # Create hard link to target file
+ln -s /path/to/target softlink.txt   # Create symbolic (soft) link
+
+--------------------------------------------------------------------------------
+8. NETWORKING & REMOTE ACCESS
+--------------------------------------------------------------------------------
+ssh user@hostname                    # Secure shell remote login
+sftp user@hostname                   # Secure file transfer interactive session
+ping hostname                        # Test network connectivity
+
+--------------------------------------------------------------------------------
+9. VI / VIM EDITOR ESSENTIAL COMMANDS
+--------------------------------------------------------------------------------
+# Modes: Command Mode (Esc), Insert Mode (i), Command-Line Mode (:)
+i                                    # Enter Insert mode before cursor
+Esc                                  # Exit to Command mode
+:w                                   # Save file
+:q                                   # Quit file
+:wq                                  # Save and quit
+:q!                                  # Quit without saving
+dd                                   # Delete (cut) current line
+yy                                   # Copy (yank) current line
+p                                    # Paste below cursor
+:%s/old/new/g                        # Search and replace all occurrences
+:set nu                              # Turn on line numbers
+
+--------------------------------------------------------------------------------
+10. SHELL SCRIPTING UTILITIES & DEBUGGING
+--------------------------------------------------------------------------------
+bash -n script.sh                    # Check syntax without executing
+bash -x script.sh                    # Execute script with line-by-line debugging output
+compgen -c                           # List all available executable commands in PATH
+echo $?                              # Check exit status of last command (0 = success)
